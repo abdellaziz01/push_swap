@@ -1,11 +1,34 @@
-NAME = push_swap
-CC = gcc
+CC = cc
 CFLAGS = -Wall -Wextra -Werror
 RM = rm -rf
-
 SRCF = srcfiles
-INC = $(SRCF)/includes
-LIB = -I $(INC)
+SRCB = bonus
+
+SRCESB = $(SRCB)/create_nodes_b/ft_lstadd_back_bonus.c \
+		$(SRCB)/create_nodes_b/ft_lstnew_bonus.c \
+		$(SRCB)/create_nodes_b/ft_lstlast_bonus.c \
+		$(SRCB)/create_nodes_b/return_nodes_bonus.c \
+		$(SRCB)/create_nodes_b/ft_lstclear_bonus.c \
+		$(SRCB)/create_nodes_b/ft_split_bonus.c \
+		$(SRCB)/create_nodes_b/ft_atoi_bonus.c \
+		$(SRCB)/create_nodes_b/ft_strcmp_bonus.c \
+		$(SRCB)/create_nodes_b/count_words_bonus.c \
+		$(SRCB)/operation_b/pa_bonus.c \
+		$(SRCB)/operation_b/pb_bonus.c \
+		$(SRCB)/operation_b/ra_bonus.c \
+		$(SRCB)/operation_b/rb_bonus.c \
+		$(SRCB)/operation_b/rra_bonus.c \
+		$(SRCB)/operation_b/rrb_bonus.c \
+		$(SRCB)/operation_b/rr_bonus.c \
+		$(SRCB)/operation_b/rrr_bonus.c \
+		$(SRCB)/operation_b/sa_bonus.c \
+		$(SRCB)/operation_b/sb_bonus.c \
+		$(SRCB)/operation_b/ss_bonus.c \
+		$(SRCB)/helper/is_sorted_bonus.c \
+		$(SRCB)/helper/is_integer_bonus.c \
+		$(SRCB)/helper/has_dup_bonus.c \
+		$(SRCB)/helper/check_bonus.c \
+		$(SRCB)/read_op_bonus.c
 
 SRCES = $(SRCF)/check_error/check.c \
 		$(SRCF)/check_error/check_dup.c \
@@ -25,6 +48,7 @@ SRCES = $(SRCF)/check_error/check.c \
 		$(SRCF)/helper/return_min.c \
 		$(SRCF)/helper/index_min.c \
 		$(SRCF)/helper/count_nodes.c \
+		$(SRCF)/helper/count_words.c \
 		$(SRCF)/helper/sort_three.c \
 		$(SRCF)/helper/give_indexs.c \
 		$(SRCF)/helper/compute_disorder.c \
@@ -34,38 +58,57 @@ SRCES = $(SRCF)/check_error/check.c \
 		$(SRCF)/helper/check_flages.c \
 		$(SRCF)/helper/ft_strcmp.c \
 		$(SRCF)/helper/print_bansh.c \
+		$(SRCF)/helper/ft_putchar_fd.c \
+		$(SRCF)/helper/ft_putnbr_fd.c \
+		$(SRCF)/helper/free_split.c \
+		$(SRCF)/helper/chersh.c \
 		$(SRCF)/strategies/Algo_simple/simple.c \
-		$(SRCF)/strategies/Algo_medium/from_A_to_B.c \
+		$(SRCF)/strategies/Algo_medium/from_a_to_b.c \
 		$(SRCF)/strategies/Algo_medium/medium.c\
 		$(SRCF)/strategies/Algo_medium/ft_sqrt_swap.c \
+		$(SRCF)/strategies/Algo_complex/helper_complex.c \
 		$(SRCF)/strategies/Algo_complex/complex.c \
-		$(SRCF)/strategies/Algo_complex/helper_complex.c\
 		$(SRCF)/create_nodes/ft_lstadd_back.c \
 		$(SRCF)/create_nodes/ft_lstnew.c \
 		$(SRCF)/create_nodes/ft_lstlast.c \
 		$(SRCF)/create_nodes/return_nodes.c \
+		$(SRCF)/create_nodes/ft_lstclear.c \
+		$(SRCF)/create_nodes/ft_split.c \
 		$(SRCF)/benchmark/bench.c \
+		$(SRCF)/benchmark/help_bench.c \
 		$(SRCF)/push_swap.c
-		 
 
+ifdef BONUS
+	NAME = checker
+	INC = $(SRCB)/includes_b
+	LIB = -I $(INC)
+	SRC = $(SRCESB)
+else 
+	NAME = push_swap
+	INC = $(SRCF)/includes
+	LIB = -I $(INC)
+	SRC = $(SRCES)
+	
+endif
 
-
-OBJECTS = $(SRCES:.c=.o)
+OBJECTS = $(SRC:.c=.o)
 
 all: $(NAME)
-
 $(NAME): $(OBJECTS)
 	$(CC) $(CFLAGS) $(OBJECTS) -o $(NAME)
 
-%.o:%.c $(INC)/hedear.h
+%.o:%.c $(INC)
 	$(CC) $(CFLAGS) $(LIB) -c $< -o $@
 
+bonus:
+	@$(MAKE) --no-print-directory BONUS=1
+
 clean:
-	$(RM) $(OBJECTS)
+	$(RM) $(SRCES:.c=.o) $(SRCESB:.c=.o)
 
 fclean: clean
-	$(RM) $(NAME)
+	$(RM) push_swap checker
 
-re: fclean all
+re: fclean all  
 
-.PHONY: all clean fclean re
+.PHONY: all clean fclean re bonus

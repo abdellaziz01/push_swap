@@ -1,37 +1,31 @@
-#include "hedear.h"
-static int is_flag(char *arg)
-{
-    return (ft_strcmp(arg, "--bench") == 0
-        || ft_strcmp(arg, "--adaptive") == 0
-        || ft_strcmp(arg, "--simple") == 0
-        || ft_strcmp(arg, "--medium") == 0
-        || ft_strcmp(arg, "--complex") == 0);
-}
-int check_dup(int argc, char **argv)
-{
-    int arr[argc];
-    int n;
-    int i;
-    int j;
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   check_dup.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: abdait-o <abdait-o@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/02 10:42:39 by abdait-o          #+#    #+#             */
+/*   Updated: 2026/12/02 10:49:20 by abdait-o         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
-    n = 0;
-    i = 1;
-    while (i < argc)
-    {
-        if (!is_flag(argv[i]))
-            arr[n++] = ft_atoi(argv[i]);
-        i++;
-    }
-    i = -1;
-    while (i++ < n)
-    {
-        j = i + 1;
-        while (j < n)
-        {
-            if (arr[i] == arr[j])
-                return (-1);
-            j++;
-        }
-    }
-    return (1);
+#include "hedear.h"
+
+int	has_dup(t_stack *a)
+{
+	t_stack	*b;
+
+	while (a)
+	{
+		b = a->next;
+		while (b)
+		{
+			if (a->nb == b->nb)
+				return (1);
+			b = b->next;
+		}
+		a = a->next;
+	}
+	return (0);
 }
